@@ -8,3 +8,61 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+body {
+  color: #1f2937;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.site-header {
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+}
+
+.site-header nav {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-card {
+  margin: 3rem auto;
+  max-width: 32rem;
+  padding: 0 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.field input,
+.field textarea {
+  border: 1px solid #9ca3af;
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem;
+  width: 100%;
+}
+
+.form-errors,
+.flash-alert {
+  color: #b91c1c;
+}
+
+.flash {
+  margin: 1rem 2rem;
+}

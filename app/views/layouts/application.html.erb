@@ -24,6 +24,26 @@
   </head>
 
   <body>
+    <header class="site-header">
+      <%= link_to "Downloads Tracker", root_path, class: "brand" %>
+      <nav aria-label="Account">
+        <% if current_user %>
+          <span><%= current_user.name %></span>
+          <%= button_to "Log out", logout_path, method: :delete %>
+        <% else %>
+          <%= link_to "Log in", login_path %>
+          <%= link_to "Register", sign_up_path %>
+        <% end %>
+      </nav>
+    </header>
+
+    <% if flash[:notice].present? %>
+      <p class="flash flash-notice" role="status"><%= flash[:notice] %></p>
+    <% end %>
+    <% if flash[:alert].present? %>
+      <p class="flash flash-alert" role="alert"><%= flash[:alert] %></p>
+    <% end %>
+
     <%= yield %>
   </body>
 </html>

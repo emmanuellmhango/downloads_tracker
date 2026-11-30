@@ -1,0 +1,58 @@
+<% content_for :title, "Create account" %>
+
+<main class="auth-card">
+  <h1>Create your account</h1>
+
+  <% if @user.errors.any? %>
+    <div class="form-errors" role="alert">
+      <p>Please correct the following:</p>
+      <ul>
+        <% @user.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @user, url: registration_path do |form| %>
+    <div class="field">
+      <%= form.label :name %>
+      <%= form.text_field :name, autocomplete: "name", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :email %>
+      <%= form.email_field :email, autocomplete: "email", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password %>
+      <%= form.password_field :password, autocomplete: "new-password", minlength: 8, required: true %>
+      <small>Use at least 8 characters.</small>
+    </div>
+
+    <div class="field">
+      <%= form.label :country %>
+      <%= form.text_field :country, autocomplete: "country-name", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :organisation, "Organization" %>
+      <%= form.text_field :organisation, autocomplete: "organization", required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :purpose_for_download, "Purpose for download" %>
+      <%= form.text_area :purpose_for_download, rows: 4, required: true %>
+    </div>
+
+    <div class="field">
+      <%= form.label :position %>
+      <%= form.text_field :position, required: true %>
+    </div>
+
+    <%= form.submit "Create account" %>
+  <% end %>
+
+  <p>Already registered? <%= link_to "Log in", login_path %></p>
+</main>
